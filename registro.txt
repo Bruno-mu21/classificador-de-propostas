@@ -1,0 +1,308 @@
+DESAFIO TÉCNICO DE ESTÁGIO - DEEP SEED SOLUTIONS
+
+Nome: Bruno da Costa Musser
+
+
+1. INTELIGÊNCIA ARTIFICIAL UTILIZADA
+
+ChatGPT - OpenAI
+
+
+2. PRIMEIRO PROMPT DE EXTRAÇÃO
+
+Analise os textos das propostas de fornecedores abaixo.
+
+Extraia os dados das propostas A até G e retorne uma lista
+em formato JSON válido.
+
+Para cada proposta, utilize os seguintes campos:
+
+- id
+- custo_reais
+- prazo_dias_uteis
+- pessoas
+- fontes
+
+O campo fontes deve ser um objeto contendo o número do
+trecho de origem de cada valor.
+
+Regras:
+
+- Considere apenas as versões finais das propostas.
+- Converta os valores monetários para números em reais.
+- Considere apenas o prazo de entrega dos materiais.
+- Utilize null para informações ausentes, inclusive na fonte.
+- Considere zero como um valor válido.
+- Não invente informações.
+- Não classifique nem exclua nenhuma proposta.
+- Retorne apenas o JSON.
+
+Textos para análise:
+
+3. Textos para analisar
+Os trechos abaixo são a fonte dos dados do exercício. Cada trecho tem um número, como 01 ou 02.
+Use esse número para indicar de onde veio cada dado. Analise somente as propostas A a G. O
+exemplo X da próxima seção não faz parte do exercício.
+01. Proposta A
+Versão final. O fornecedor cobra R$ 2,4 mil pelo material de uma oficina. O prazo é de 4 dias úteis
+após o pedido. O material atende até 60 pessoas.
+02. Proposta B, orçamento inicial
+Versão preliminar, substituída pelo trecho 03. Custo de R$ 2.000, entrega em 2 dias úteis e material
+para 70 pessoas.
+03. Proposta B, orçamento atualizado
+Versão final. Custo total de R$ 2.500. Entrega em 3 dias úteis. O material é suficiente para 60
+pessoas.
+04. Proposta C
+Versão final. Material para 90 pessoas, com entrega em 2 dias úteis. O total a pagar é de R$ 3.100.
+05. Proposta D
+Versão final. Custo total de R$ 2.200 para atender 80 pessoas. O prazo de entrega ainda não foi
+informado.
+06. Proposta D, observação de logística
+O fornecedor leva 2 dias úteis para enviar a nota fiscal. A data de entrega dos materiais segue em
+aberto.
+07. Proposta E
+Versão final. Custa R$ 1.800 e atende até 70 pessoas. A entrega dos materiais leva 6 dias úteis.
+08. Proposta F
+Versão final. O orçamento ficou em R$ 3.000, com entrega em 5 dias úteis e material para 50
+pessoas.
+09. Proposta G
+Versão final. Uma organização doa material para 20 pessoas e faz a entrega em 5 dias úteis. Não
+cobra pelo material nem pelo frete: o custo total é R$ 0.
+
+3. PRIMEIRA RESPOSTA DA IA
+
+[
+  {
+    "id": "A",
+    "custo_reais": 2400,
+    "prazo_dias_uteis": 4,
+    "pessoas": 60,
+    "fontes": {
+      "custo_reais": "01",
+      "prazo_dias_uteis": "01",
+      "pessoas": "01"
+    }
+  },
+  {
+    "id": "B",
+    "custo_reais": 2500,
+    "prazo_dias_uteis": 3,
+    "pessoas": 60,
+    "fontes": {
+      "custo_reais": "03",
+      "prazo_dias_uteis": "03",
+      "pessoas": "03"
+    }
+  },
+  {
+    "id": "C",
+    "custo_reais": 3100,
+    "prazo_dias_uteis": 2,
+    "pessoas": 90,
+    "fontes": {
+      "custo_reais": "04",
+      "prazo_dias_uteis": "04",
+      "pessoas": "04"
+    }
+  },
+  {
+    "id": "D",
+    "custo_reais": 2200,
+    "prazo_dias_uteis": null,
+    "pessoas": 80,
+    "fontes": {
+      "custo_reais": "05",
+      "prazo_dias_uteis": null,
+      "pessoas": "05"
+    }
+  },
+  {
+    "id": "E",
+    "custo_reais": 1800,
+    "prazo_dias_uteis": 6,
+    "pessoas": 70,
+    "fontes": {
+      "custo_reais": "07",
+      "prazo_dias_uteis": "07",
+      "pessoas": "07"
+    }
+  },
+  {
+    "id": "F",
+    "custo_reais": 3000,
+    "prazo_dias_uteis": 5,
+    "pessoas": 50,
+    "fontes": {
+      "custo_reais": "08",
+      "prazo_dias_uteis": "08",
+      "pessoas": "08"
+    }
+  },
+  {
+    "id": "G",
+    "custo_reais": 0,
+    "prazo_dias_uteis": 5,
+    "pessoas": 20,
+    "fontes": {
+      "custo_reais": "09",
+      "prazo_dias_uteis": "09",
+      "pessoas": "09"
+    }
+  }
+]
+
+4. TESTES REALIZADOS
+
+Os testes foram realizados no terminal do Visual Studio Code,
+utilizando o seguinte comando:
+
+python classificar.py
+
+
+------------------------------------------------------------
+TESTE 01 - CLASSIFICAÇÃO DAS PROPOSTAS ORIGINAIS
+------------------------------------------------------------
+
+Objetivo:
+Verificar se o programa aplica corretamente as regras
+de classificação, validação e ordenação das propostas.
+
+Resultado esperado:
+As propostas A, B, F e G devem ser aprovadas, respectivamente
+nessa ordem. As propostas C, D e E devem ser desclassificadas
+por não atenderem aos requisitos estabelecidos.
+
+Resultado obtido:
+
+=======================================================
+CLASSIFICAÇÃO DAS PROPOSTAS APROVADAS
+=======================================================
+1º - Proposta A | R$ 2400 | 4 dias úteis | 60 pessoas
+2º - Proposta B | R$ 2500 | 3 dias úteis | 60 pessoas
+3º - Proposta F | R$ 3000 | 5 dias úteis | 50 pessoas
+4º - Proposta G | R$ 0 | 5 dias úteis | 20 pessoas
+
+=======================================================
+PROPOSTAS FORA DA CLASSIFICAÇÃO
+=======================================================
+Proposta C - Custo superior a R$ 3.000
+Proposta D - Prazo de entrega não informado
+Proposta E - Prazo superior a 5 dias úteis
+
+Status: APROVADO
+
+
+------------------------------------------------------------
+TESTE 02 - DESEMPATE POR ORDEM ALFABÉTICA
+------------------------------------------------------------
+
+Objetivo:
+Verificar se o programa utiliza a ordem alfabética como
+critério de desempate quando duas propostas possuem o mesmo
+custo e atendem à mesma quantidade de pessoas.
+
+Procedimento:
+Alterei temporariamente o custo da proposta B de R$ 2500
+para R$ 2400, igualando seu custo ao da proposta A.
+
+Resultado esperado:
+A proposta A deve permanecer em primeiro lugar, pois ambas
+atendem 60 pessoas e possuem o mesmo custo. Dessa forma,
+o desempate deve ocorrer pela ordem alfabética dos códigos.
+
+Resultado obtido:
+
+=======================================================
+CLASSIFICAÇÃO DAS PROPOSTAS APROVADAS
+=======================================================
+1º - Proposta A | R$ 2400 | 4 dias úteis | 60 pessoas
+2º - Proposta B | R$ 2400 | 3 dias úteis | 60 pessoas
+3º - Proposta F | R$ 3000 | 5 dias úteis | 50 pessoas
+4º - Proposta G | R$ 0 | 5 dias úteis | 20 pessoas
+
+=======================================================
+PROPOSTAS FORA DA CLASSIFICAÇÃO
+=======================================================
+Proposta C - Custo superior a R$ 3.000
+Proposta D - Prazo de entrega não informado
+Proposta E - Prazo superior a 5 dias úteis
+
+Status: APROVADO
+
+
+------------------------------------------------------------
+TESTE 03 - RESTAURAÇÃO DOS VALORES ORIGINAIS
+------------------------------------------------------------
+
+Objetivo:
+Verificar se o programa retorna à classificação original
+após a restauração dos dados modificados durante o teste.
+
+Procedimento:
+Restaurei o custo da proposta B de R$ 2400 para R$ 2500,
+conforme o valor original informado no trecho 03.
+
+Resultado esperado:
+O programa deve apresentar novamente a classificação da
+primeira execução, mantendo os critérios de aprovação,
+desempate e desclassificação.
+
+Resultado obtido:
+
+=======================================================
+CLASSIFICAÇÃO DAS PROPOSTAS APROVADAS
+=======================================================
+1º - Proposta A | R$ 2400 | 4 dias úteis | 60 pessoas
+2º - Proposta B | R$ 2500 | 3 dias úteis | 60 pessoas
+3º - Proposta F | R$ 3000 | 5 dias úteis | 50 pessoas
+4º - Proposta G | R$ 0 | 5 dias úteis | 20 pessoas
+
+=======================================================
+PROPOSTAS FORA DA CLASSIFICAÇÃO
+=======================================================
+Proposta C - Custo superior a R$ 3.000
+Proposta D - Prazo de entrega não informado
+Proposta E - Prazo superior a 5 dias úteis
+
+Status: APROVADO
+
+
+------------------------------------------------------------
+5. VALIDAÇÕES COMPLEMENTARES
+------------------------------------------------------------
+
+Durante as execuções, também foi possível verificar que:
+
+- A proposta C foi desclassificada por ultrapassar
+  o limite de R$ 3000.
+
+- A proposta D foi desclassificada pela ausência do
+  prazo de entrega dos materiais.
+
+- A proposta E foi desclassificada por ultrapassar
+  o prazo máximo de 5 dias úteis.
+
+- A proposta F foi aprovada mesmo estando exatamente
+  nos limites de R$ 3000 e 5 dias úteis.
+
+- A proposta G foi aprovada corretamente com custo zero,
+  demonstrando que o programa diferencia valores iguais
+  a zero de informações ausentes.
+
+
+------------------------------------------------------------
+6. EXPLICAÇÃO FINAL
+------------------------------------------------------------
+
+Utilizei o ChatGPT para auxiliar na análise das propostas,
+no desenvolvimento do código Python e na correção de erros.
+O custo de R$ 2500 da proposta B corresponde ao trecho 03,
+que substitui o orçamento preliminar do trecho 02.
+O prazo da nota fiscal da proposta D não representa
+o prazo de entrega dos materiais.
+As propostas A e B atendem 60 pessoas cada.
+A proposta A ficou em primeiro lugar por apresentar
+um custo de R$ 100 a menos que a proposta B. Não foi necessário corrigir os valores extraídos pela IA.
+Conferi com maior atenção o orçamento atualizado da proposta B,
+a ausência do prazo de entrega da proposta D e o custo zero
+da proposta G.
